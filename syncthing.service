@@ -1,0 +1,16 @@
+# sudo ln -sf ~/limits/syncthing.service /etc/systemd/system/syncthing@dponyatov.service
+# sudo systemctl enable --now syncthing@dponyatov.service
+# systemctl daemon-reload
+# systemctl restart syncthing@dponyatov.service
+# systemctl status  syncthing@dponyatov.service
+
+[Unit]
+Description=Syncthing for %I with limits
+
+[Service]
+Slice=files.slice
+User=%i
+ExecStart=/usr/bin/syncthing serve --no-browser --no-restart
+
+[Install]
+WantedBy=multi-user.target

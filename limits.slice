@@ -1,21 +1,25 @@
 # mkdir -p ~/.config/systemd/user
-# ln -sf ~/limits/limits.slice ~/.config/systemd/user/code.slice
-# ln -sf ~/limits/limits.slice ~/.config/systemd/user/chrome.slice
-# ln -sf ~/limits/limits.slice ~/.config/systemd/user/files.slice
+# sudo ln -sf ~/limits/limits.slice /etc/systemd/system/code.slice
+# sudo ln -sf ~/limits/limits.slice /etc/systemd/system/chrome.slice
+# sudo ln -sf ~/limits/limits.slice /etc/systemd/system/files.slice
+# systemctl        daemon-reload
 # systemctl --user daemon-reload
+# systemctl         | fzf
+# systemctl --user  | fzf
 
-# systemctl --user status code.slice
-# systemctl --user status chrome.slice
-# systemctl --user status files.slice
+# systemctl status code.slice
+# systemctl status chrome.slice
+# systemctl status files.slice
 
-# systemd-run --user --scope --slice=code.slice code
-# systemd-run --user --scope --slice=chrome.slice google-chrome &
-# systemd-run --user --scope --slice=files.slice syncthing serve --no-browser
-# systemd-run --user --scope --slice=files.slice transmission-qt
+# ~/.config/i3/config:
+# exec --no-startup-id "(sleep 8 ; systemd-run --user --scope --slice=code.slice code)"
+# exec --no-startup-id "(sleep 5 ; systemd-run --user --scope --slice=chrome.slice google-chrome)"
+# exec --no-startup-id "(sleep 4 ; systemd-run --user --scope --slice=files.slice transmission-qt)"
+# don't run: systemd-run --user --scope --slice=files.slice syncthing serve --no-browser
 
 [Unit]
 Description=run user processes with mem/cpu limits
 
 [Slice]
-MemoryMax=1G
+MemoryMax=2G
 CPUQuota=50%
