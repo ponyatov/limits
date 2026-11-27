@@ -1,9 +1,0 @@
-[0;1;38:5:185mWarning: The unit file, source configuration file or drop-ins of code.slice changed on disk. Run 'systemctl daemon-reload' to reload units.[0m
-[0;1;32m●[0m code.slice - run user processes with mem/cpu limits
-     Loaded: loaded (]8;;file://galin/etc/systemd/system/code.slice\/etc/systemd/system/code.slice]8;;\; alias[0;1;32m[0m)
-     Active: [0;1;32mactive[0m since Fri 2026-11-27 06:58:41 +04; 1min 25s ago
- Invocation: 3e7007953691443c985ca4bae461fac4
-      Tasks: 0
-     Memory: 4K (max: 2G, available: 1.9G, peak: 81.9M)
-        CPU: 1.171s
-     CGroup: /code.slice
