@@ -3,14 +3,18 @@
 # systemctl daemon-reload
 # systemctl restart syncthing@dponyatov.service
 # systemctl status  syncthing@dponyatov.service
+# systemd-cgtop
 
 [Unit]
 Description=Syncthing for %I with limits
 
 [Service]
-Slice=files.slice
 User=%i
 ExecStart=/usr/bin/syncthing serve --no-browser --no-restart
+
+Slice=files.slice
+MemoryMax=512M
+CPUQuota=10%
 
 [Install]
 WantedBy=multi-user.target
